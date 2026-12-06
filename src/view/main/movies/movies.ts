@@ -1,4 +1,4 @@
-import { actionTextParams, formParams, genreButtonParams, genreContainerParams, imageContainerParams, movieCardParams, movieListParams, moviesParams, movieTitleParams, rateContainerParams, rateParams, realImageContainerParams, realImageParams, searchParams, starParams, submitButtonParams, subTitleParams, titleContainerParams, titleParams, titleRateContainerParams } from "./moviesParams";
+import { actionTextParams, bigTitleParams, crossParams, filterHeaderParams, filterParams, formParams, genreButtonParams, genreContainerParams, genreHeaderParams, genreLabelParams, genreTextParams, highYearParams, imageContainerParams, langLabelParams, langOptionParams, langParams, langSelectParams, lowYearParams, movieCardParams, movieListParams, moviesParams, movieTitleParams, radioGenreParams, rateContainerParams, rateParams, rateRangeParams, ratingParams, realImageContainerParams, realImageParams, resetParams, resetSubmitParams, searchParams, smallTitleParams, starParams, submitButtonParams, submitParams, subTitleParams, textCrossContainerParams, titleContainerParams, titleParams, titleRateContainerParams, yearHeaderParams } from "./moviesParams";
 import { Creator } from "../../creator";
 
 
@@ -6,16 +6,91 @@ export class Movies{
     moviesElement: HTMLElement|null
     movieList: HTMLElement|null
     form: HTMLElement|null
+    languages: string[]
     constructor() {
         this.moviesElement = null;
         this.movieList = null;
         this.form = null;
     }
 
+
     build(genres) {
         this.moviesElement = new Creator(moviesParams).getElement();
-        this.moviesElement.append(this.buildTitle(), this.buildSearch(), this.buildGenres(genres));
+        this.moviesElement.append(this.buildTitle(), this.buildSearch(), this.buildGenres(genres), this.buildFilters(genres));
         return this.moviesElement;
+    }
+
+    buildFilters(genres, langCode) {
+        const filters = new Creator(filterParams).getElement();
+
+        const filterHeader = new Creator(filterHeaderParams).getElement();
+        const textCross = new Creator(textCrossContainerParams).getElement();
+        const smallTitle = new Creator(smallTitleParams).getElement();
+        const cross = new Creator(crossParams).getElement();
+        textCross.append(smallTitle, cross);
+        const bigTitle = new Creator(bigTitleParams).getElement();
+        filterHeader.append(textCross, bigTitle);
+
+        const genreHeader = new Creator(genreHeaderParams).getElement();
+        const genreText = new Creator(genreTextParams).getElement();
+        genreHeader.append(genreText);
+        for (const genre of genres) {
+            const currentRadioParams = {
+                ...radioGenreParams,
+                attributes: {
+                    ...radioGenreParams.attributes,
+                    id: genre.id,
+                    value: genre.id,
+                }
+            }
+            const currentGenreLableParams = {
+                ...genreLabelParams,
+                attributes: {
+                    ...genreLabelParams.attributes,
+                    for: genre.id,
+                },
+                text: genre.name,
+            }
+            const radioGenre = new Creator(currentRadioParams).getElement();
+            const radioLabel = new Creator(currentGenreLableParams).getElement();
+            genreHeader.append(radioLabel, radioGenre);
+        }
+
+        const yearHeader = new Creator(yearHeaderParams).getElement();
+        const lowYear = new Creator(lowYearParams).getElement();
+        const highYear = new Creator(highYearParams).getElement();
+        yearHeader.append(lowYear, highYear);
+
+        const rating = new Creator(ratingParams).getElement();
+        const rateRange = new Creator(rateRangeParams).getElement();
+        rating.append(rateRange);
+
+        const langHeader = new Creator(langParams).getElement();
+        const langLabel = new Creator(langLabelParams).getElement();
+        const langSelect = new Creator(langSelectParams).getElement();
+        console.log(langCode);
+        for (const lang in langCode) {
+            const currentLangOptionParams = {
+                ...langOptionParams,
+                attributes: {
+                    ...langOptionParams.attributes,
+                    value: langCode[lang],
+                },
+                text: lang,
+            }
+            const langOption = new Creator(currentLangOptionParams).getElement();
+            langSelect.append(langOption);
+        }
+        langHeader.append(langLabel, langSelect);
+
+        const resetSubmit = new Creator(resetSubmitParams).getElement();
+        const reset = new Creator(resetParams).getElement();
+        const submit = new Creator(submitParams).getElement();
+        resetSubmit.append(reset, submit);
+
+
+        filters.append(filterHeader, genreHeader, yearHeader, rating, langHeader, resetSubmit);
+        return filters;
     }
 
     buildTitle() {    

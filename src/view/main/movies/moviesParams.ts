@@ -40,7 +40,7 @@ export const subTitleParams = {
 export const formParams = {
     class: [],
     tagName: "form",
-    attributes: {"data-search-form": ""},
+    attributes: {"data-search-form": "", id: "movie-search"},
 } 
 
 export const searchParams = {
@@ -132,7 +132,136 @@ export const starParams = {
 
 
 
+// Filters
 
+export const filterParams = {
+    class: [],
+    tagName: "section",
+}
 
+export const filterHeaderParams = {
+    class: [],
+    tagName: "div",
+}
 
+export const textCrossContainerParams = {
+    class: [],
+    tagName: "div",
+}
 
+export const smallTitleParams = {
+    class: [],
+    tagName: "p",
+    text: "REFINE RESULTS"
+}
+
+export const crossParams = {
+    class: [],
+    tagName: "button",
+}
+
+export const bigTitleParams = {
+    class: [],
+    tagName: "p",
+    text: "Filters"
+}
+// genres
+export const genreHeaderParams = {
+    class: [],
+    tagName: "div",
+}
+
+export const genreTextParams = {
+    class: [],
+    tagName: "p",
+    text: "Genre",
+}
+
+export const radioGenreParams = {
+    class: [],
+    tagName: "input",
+    attributes: {type: "radio", id: "", name: "radio-genre", form: "movie-search", },
+}
+
+export const genreLabelParams = {
+    class: [],
+    tagName: "label",
+    attributes: { for: "" },
+}
+// release year
+export const yearHeaderParams = {
+    class: [],
+    tagName: "div",
+}
+
+export const lowYearParams = {
+    class: [],
+    tagName: "input",
+    attributes: {type: "number", id: "low-year", name: "low-year", form: "movie-search", value: "1990"},
+}
+
+export const highYearParams = {
+    class: [],
+    tagName: "input",
+    attributes: {type: "number", id: "high-year", name: "high-year", form: "movie-search", value: "2026"},
+}
+
+// rating
+
+export const ratingParams = {
+    class: [],
+    tagName: "div",
+}
+
+export const rateRangeParams = {
+    class: [],
+    tagName: "input",
+    attributes: {type: "range", id: "min-rate", name: "min-rate", form: "movie-search", value: "7", min: "0", max: "10"},
+}
+
+// original language
+
+export const langParams = {
+    class: [],
+    tagName: "div",
+}
+
+export const langLabelParams = {
+    class: [],
+    tagName: "label",
+    attributes: {for: "lang-select"}
+}
+
+export const langSelectParams = {
+    class: [],
+    tagName: "select",
+    attributes: {id: "lang-select", name: "lang-select", form: "movie-search"},
+    text: "Original language",
+}
+
+export const langOptionParams = {
+    class: [],
+    tagName: "option",
+    attributes: {value: ""},
+    text: "",
+}
+
+// reset/submit
+export const resetSubmitParams = {
+    class: [],
+    tagName: "div",
+}
+
+export const resetParams = {
+    class: [],
+    tagName: "input",
+    attributes: {type: "reset", form: "movie-search"},
+    text: "reset",
+}
+
+export const submitParams = {
+    class: [],
+    tagName: "input",
+    attributes: {type: "submit", form: "movie-search"},
+    text: "submit",
+}

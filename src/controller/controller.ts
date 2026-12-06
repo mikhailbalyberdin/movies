@@ -19,12 +19,13 @@ export class Controller {
                     const anchorData = isElement.dataset.anchorLink;
                     if (anchorData === "Movies") {
                         await this.model.getGenre();
+                        await this.model.languageConvert();
                         this.view.clearMain();
-                        this.view.buildMoviesPage(this.model.genreList);
+                        this.view.buildMoviesPage(this.model.genreList, this.model.langCode);
                         this.view.main.movies.form?.addEventListener("submit", async(event) => {
                             event.preventDefault();
                             const searchForm = this.view.main.movies.form;
-                            this.view.clearMain();
+                            this.view.clearMovieList();
                             this.view.buildMovieCards(await this.model.getByForm(searchForm));
                             
                         })
@@ -33,7 +34,8 @@ export class Controller {
                 const isGenreButton = isElement.getAttribute("data-genre");
                 if(isGenreButton) {
                     this.view.clearMovieList();
-                    this.view.buildMovieCards(await this.model.getByGenreId(isGenreButton));
+                    this.model.getByGenreId(isGenreButton);
+                    this.view.buildMovieCards(await this.model.getByGenreId(isGenreButton), this.model.langCode());
                     console.log(this.view.main.mainElement);
                 }
             }

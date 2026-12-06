@@ -4,9 +4,27 @@ export class Model {
     token: string;
     genreList: genreObj[]|null;
     movieList
+    langCode: Object|null;
     constructor() {
+        this.langCode=null;
         this.genreList = null;
         this.token = import.meta.env.VITE_TOKEN;
+        this.langCode = null;
+
+    }
+
+    async languageConvert() {
+        const options = {
+            method: 'GET',
+            headers: {
+                accept: 'application/json',
+                Authorization: `Bearer ${this.token}`,
+            },
+        };
+
+        const languages = await(await fetch("https://api.themoviedb.org/3/configuration/languages", options)).json();
+        console.log(languages);
+        this.langCode = Object.fromEntries(languages.map(lang=>([`${lang.name}`.toLowerCase(), lang.iso_639_1])));
     }
 
     async getGenre() {
@@ -39,19 +57,44 @@ export class Model {
 
     async getByForm(form: HTMLFormElement|null) {
         const formData = new FormData(form);
+        console.log(formData.get("search"), formData.get("radio-genre"), formData.get("low-year"), formData.get("high-year"), formData.get("min-rate"), formData.get("lang-select"));
         const title = formData.get("search");
-        console.log(title);
+        const genre = formData.get("radio-genre");
+        const minYear = formData.get("low-year");
+        const maxYear = formData.get("high-year");
+        const minRate = formData.get("min-rate");
+        const lang = formData.get("lang-select");
+        console.log(lang);
+        
 
         const options = {
             method: 'GET',
             headers: {
-            accept: 'application/json',
-            Authorization: `Bearer ${this.token}`,
-    }
-};
+                accept: 'application/json',
+                Authorization: `Bearer ${this.token}`,
+            },
+        };
 
-    const movieData = await (await fetch(`https://api.themoviedb.org/3/search/movie?query=${title}&include_adult=false&language=en-US&page=1`, options)).json();
+        const filters = {
+            "query": title,
+            "with_genres": genre,
+            "vote_average.gte": minRate,
+            "with_original_language": this.langCode[lang],
+        }
+
+        const searchParams = new URLSearchParams(filters);
+        // const urlRequest = searchParams.toString();
+        // console.log(urlRequest);
+
+    const movieData = await (await fetch(`https://api.themoviedb.org/3/discover/movie?${searchParams}`, options)).json();
     const movieList = movieData.results;
+    const filterMovie = movieList.filter((movie)=>{
+        const date = new Date(movie.release_date);
+        const dateYear = date.getFullYear();
+        return Number(dateYear)<=Number(maxYear)&&Number(dateYear)>=Number(minYear);
+    })
+    console.log(movieList);
+    console.log(filterMovie);
     return movieList;
     }
 }
