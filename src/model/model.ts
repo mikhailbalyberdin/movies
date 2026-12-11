@@ -23,8 +23,8 @@ export class Model {
         };
 
         const languages = await(await fetch("https://api.themoviedb.org/3/configuration/languages", options)).json();
-        console.log(languages);
         this.langCode = Object.fromEntries(languages.map(lang=>([`${lang.name}`.toLowerCase(), lang.iso_639_1])));
+        console.log(this.langCode);
     }
 
     async getGenre() {

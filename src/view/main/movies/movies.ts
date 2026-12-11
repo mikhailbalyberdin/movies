@@ -14,13 +14,13 @@ export class Movies{
     }
 
 
-    build(genres) {
+    build(genres, languages) {
         this.moviesElement = new Creator(moviesParams).getElement();
-        this.moviesElement.append(this.buildTitle(), this.buildSearch(), this.buildGenres(genres), this.buildFilters(genres));
+        this.moviesElement.append(this.buildTitle(), this.buildSearch(), this.buildGenres(genres), this.buildFilters(genres, languages));
         return this.moviesElement;
     }
 
-    buildFilters(genres, langCode) {
+    buildFilters(genres, languages) {
         const filters = new Creator(filterParams).getElement();
 
         const filterHeader = new Creator(filterHeaderParams).getElement();
@@ -68,13 +68,12 @@ export class Movies{
         const langHeader = new Creator(langParams).getElement();
         const langLabel = new Creator(langLabelParams).getElement();
         const langSelect = new Creator(langSelectParams).getElement();
-        console.log(langCode);
-        for (const lang in langCode) {
+        for (const lang in languages) {
             const currentLangOptionParams = {
                 ...langOptionParams,
                 attributes: {
                     ...langOptionParams.attributes,
-                    value: langCode[lang],
+                    value: languages[lang],
                 },
                 text: lang,
             }

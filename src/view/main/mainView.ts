@@ -15,8 +15,8 @@ export class MainView {
         this.mainElement.append(this.movies.buildMovies(results));
     }
 
-    buildMovies(genres: genreObj[]) {
-        this.mainElement.append(this.movies.build(genres));
+    buildMovies(genres: genreObj[], languages: Record<string, string>) {
+        this.mainElement.append(this.movies.build(genres, languages));
     }
 
     clear() {
