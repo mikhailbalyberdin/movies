@@ -64,7 +64,8 @@ export class Model {
         const maxYear = formData.get("high-year");
         const minRate = formData.get("min-rate");
         const lang = formData.get("lang-select");
-        console.log(lang);
+        const sortOption = formData.get("sort-select");
+        console.log(sortOption);
         
 
         const options = {
@@ -80,6 +81,14 @@ export class Model {
             "with_genres": genre,
             "vote_average.gte": minRate,
             "with_original_language": lang,
+            "sort_by": sortOption,
+        }
+
+        if (lang==="any") {
+            delete filters["with_original_language"];
+        }
+        if(!genre) {
+            delete filters["with_genres"];
         }
 
         const searchParams = new URLSearchParams(filters);
@@ -87,6 +96,7 @@ export class Model {
         console.log(urlRequest);
 
     const movieData = await (await fetch(`https://api.themoviedb.org/3/discover/movie?${searchParams}`, options)).json();
+    console.log(movieData);
     const movieList = movieData.results;
     const filterMovie = movieList.filter((movie)=>{
         const date = new Date(movie.release_date);

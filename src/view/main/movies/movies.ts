@@ -1,4 +1,4 @@
-import { actionTextParams, bigTitleParams, crossParams, filterHeaderParams, filterParams, formParams, genreButtonParams, genreContainerParams, genreHeaderParams, genreLabelParams, genreTextParams, highYearParams, imageContainerParams, langLabelParams, langOptionParams, langParams, langSelectParams, lowYearParams, movieCardParams, movieListParams, moviesParams, movieTitleParams, radioGenreParams, rateContainerParams, rateParams, rateRangeParams, ratingParams, realImageContainerParams, realImageParams, resetParams, resetSubmitParams, searchParams, smallTitleParams, starParams, submitButtonParams, submitParams, subTitleParams, textCrossContainerParams, titleContainerParams, titleParams, titleRateContainerParams, yearHeaderParams } from "./moviesParams";
+import { actionTextParams, bigTitleParams, crossParams, filterHeaderParams, filterParams, formParams, genreButtonParams, genreContainerParams, genreHeaderParams, genreLabelParams, genreTextParams, highYearParams, imageContainerParams, langLabelParams, langOptionParams, langParams, langSelectParams, lowYearParams, movieCardParams, movieListParams, moviesParams, movieTitleParams, radioGenreParams, rateContainerParams, rateParams, rateRangeParams, ratingParams, realImageContainerParams, realImageParams, resetParams, resetSubmitParams, searchParams, smallTitleParams, sortOptionParams, sortSelectParams, starParams, submitButtonParams, submitParams, subTitleParams, textCrossContainerParams, titleContainerParams, titleParams, titleRateContainerParams, yearHeaderParams } from "./moviesParams";
 import { Creator } from "../../creator";
 
 
@@ -7,6 +7,7 @@ export class Movies{
     movieList: HTMLElement|null
     form: HTMLElement|null
     languages: string[]
+    sortOptions: string[]
     constructor() {
         this.moviesElement = null;
         this.movieList = null;
@@ -68,6 +69,8 @@ export class Movies{
         const langHeader = new Creator(langParams).getElement();
         const langLabel = new Creator(langLabelParams).getElement();
         const langSelect = new Creator(langSelectParams).getElement();
+        const langOption = new Creator(langOptionParams).getElement();
+        langSelect.append(langOption);
         for (const lang in languages) {
             const currentLangOptionParams = {
                 ...langOptionParams,
@@ -102,11 +105,27 @@ export class Movies{
 }
 
     buildSearch() {
+        const sortOptions = {"popularity": "popularity.desc", "release date": "primary_release_date.desc", "title": "title.asc", "rate": "vote_average.desc", "vote": "vout_count.desc", "revenue": "revenue.desc"}
+
         this.form = new Creator(formParams).getElement();
         const searchTitle = new Creator(searchParams).getElement();
         const submitButton = new Creator(submitButtonParams).getElement();
 
-        this.form.append(searchTitle, submitButton);
+        const sortSelect = new Creator(sortSelectParams).getElement();
+        for (const option in sortOptions) {
+            const currentSortOptionParams = {
+                ...sortOptionParams,
+                attributes: {
+                    ...sortOptionParams.attributes,
+                    value: sortOptions[option],
+                },
+                text: option,
+            }
+            const sortOption = new Creator(currentSortOptionParams).getElement();
+            sortSelect.append(sortOption);
+        }
+
+        this.form.append(searchTitle, submitButton, sortSelect);
         return this.form;
     }
 

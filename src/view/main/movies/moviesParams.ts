@@ -242,8 +242,20 @@ export const langSelectParams = {
 export const langOptionParams = {
     class: [],
     tagName: "option",
+    attributes: {value: "any"},
+    text: "any language",
+}
+
+export const sortSelectParams = {
+    class: [],
+    tagName: "select",
+    attributes: {id: "sort-select", name: "sort-select", form: "movie-search"},
+}
+
+export const sortOptionParams = {
+    class: [],
+    tagName: "option",
     attributes: {value: ""},
-    text: "",
 }
 
 // reset/submit
