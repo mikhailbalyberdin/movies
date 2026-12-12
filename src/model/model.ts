@@ -79,12 +79,12 @@ export class Model {
             "query": title,
             "with_genres": genre,
             "vote_average.gte": minRate,
-            "with_original_language": this.langCode[lang],
+            "with_original_language": lang,
         }
 
         const searchParams = new URLSearchParams(filters);
-        // const urlRequest = searchParams.toString();
-        // console.log(urlRequest);
+        const urlRequest = searchParams.toString();
+        console.log(urlRequest);
 
     const movieData = await (await fetch(`https://api.themoviedb.org/3/discover/movie?${searchParams}`, options)).json();
     const movieList = movieData.results;
