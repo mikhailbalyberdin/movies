@@ -22,6 +22,7 @@ export class Movies{
     }
 
     buildFilters(genres, languages) {
+        console.log(languages);
         const filters = new Creator(filterParams).getElement();
 
         const filterHeader = new Creator(filterHeaderParams).getElement();

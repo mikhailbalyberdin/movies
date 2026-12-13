@@ -57,7 +57,6 @@ export class Model {
 
     async getByForm(form: HTMLFormElement|null) {
         const formData = new FormData(form);
-        console.log(formData.get("search"), formData.get("radio-genre"), formData.get("low-year"), formData.get("high-year"), formData.get("min-rate"), formData.get("lang-select"));
         const title = formData.get("search");
         const genre = formData.get("radio-genre");
         const minYear = formData.get("low-year");
@@ -65,8 +64,7 @@ export class Model {
         const minRate = formData.get("min-rate");
         const lang = formData.get("lang-select");
         const sortOption = formData.get("sort-select");
-        console.log(sortOption);
-        
+        // console.log(sortOption);
 
         const options = {
             method: 'GET',
@@ -76,35 +74,27 @@ export class Model {
             },
         };
 
-        const filters = {
-            "query": title,
-            "with_genres": genre,
-            "vote_average.gte": minRate,
-            "with_original_language": lang,
-            "sort_by": sortOption,
-        }
-
-        if (lang==="any") {
-            delete filters["with_original_language"];
-        }
-        if(!genre) {
-            delete filters["with_genres"];
-        }
-
-        const searchParams = new URLSearchParams(filters);
-        const urlRequest = searchParams.toString();
-        console.log(urlRequest);
-
-    const movieData = await (await fetch(`https://api.themoviedb.org/3/discover/movie?${searchParams}`, options)).json();
+    const movieData = await (await fetch(`https://api.themoviedb.org/3/search/movie?query=${title}`, options)).json();
     console.log(movieData);
     const movieList = movieData.results;
+    console.log(movieList);
+
+    // Finish filters
     const filterMovie = movieList.filter((movie)=>{
+        // language
+        const isAny = lang==="any";
+        const isLang = isAny ? true : movie["with_original_language"]===lang;
+        // genre
+        const isGenre = genre ? movie.genre_ids.includes(Number(genre)) : true;
+        // year
         const date = new Date(movie.release_date);
         const dateYear = date.getFullYear();
-        return Number(dateYear)<=Number(maxYear)&&Number(dateYear)>=Number(minYear);
+        const isYear = Number(dateYear)<=Number(maxYear)&&Number(dateYear)>=Number(minYear);
+        // rate
+        const isRate = movie.vote_average>=minRate;
+        return isLang&&isYear&&isGenre&&isRate;
     })
-    console.log(movieList);
     console.log(filterMovie);
-    return movieList;
+    return filterMovie;
     }
 }
