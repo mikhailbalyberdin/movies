@@ -4,6 +4,7 @@
     background-color: #0B0D12;
     text: color;
     height: 100vh;
-    overflow: hidden;
+    width: 100vw;
+    overflow-x: hidden;
 }
 

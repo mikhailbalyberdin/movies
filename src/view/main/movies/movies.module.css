@@ -122,19 +122,20 @@
 /* Filters */
 .filterSection {
     position: absolute;
-    right: -100%;
+    top: 0;
+    right: -50%;
+    transition: 300ms;
+    width: 0;
 }
 
 .movies.open .filterSection {
-    position: absolute;
     top: 0px;
     right: 0px;
     height: 100vh;
-    width: 70vw;
+    width: 50vw;
     background-color: var(--background);
     padding: 50px 40px;
     z-index: 3;
-    transition: 300ms;
 }
 
 .filterHeader {
