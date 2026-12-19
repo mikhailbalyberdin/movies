@@ -1,6 +1,9 @@
 .main {
     padding: 140px 20px;
+    position: relative;
     background-color: #0B0D12;
     text: color;
+    height: 100vh;
+    overflow: hidden;
 }
 

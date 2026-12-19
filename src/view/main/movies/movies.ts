@@ -1,4 +1,4 @@
-import { actionTextParams, bigTitleParams, crossParams, filterHeaderParams, filterParams, formParams, genreButtonParams, genreContainerParams, genreHeaderParams, genreLabelParams, genreTextParams, highYearParams, imageContainerParams, langLabelParams, langOptionParams, langParams, langSelectParams, lowYearParams, movieCardParams, movieListParams, moviesParams, movieTitleParams, radioGenreParams, rateContainerParams, rateParams, rateRangeParams, ratingParams, realImageContainerParams, realImageParams, resetParams, resetSubmitParams, searchParams, smallTitleParams, sortOptionParams, sortSelectParams, starParams, submitButtonParams, submitParams, subTitleParams, textCrossContainerParams, titleContainerParams, titleParams, titleRateContainerParams, yearHeaderParams } from "./moviesParams";
+import { actionTextParams, bigTitleParams, crossParams, filterHeaderParams, filterParams, formParams, genreButtonParams, genreContainerParams, genreHeaderParams, genreLabelParams, genreListParams, genreTextParams, highYearParams, imageContainerParams, langLabelParams, langOptionParams, langParams, langSelectParams, lowYearParams, movieCardParams, movieListParams, moviesParams, movieTitleParams, openFilterParams, radioGenreParams, rateContainerParams, rateParams, rateRangeParams, ratingParams, ratingTitleParams, realImageContainerParams, realImageParams, resetParams, resetSubmitParams, searchParams, smallTitleParams, sortOptionParams, sortSelectParams, starParams, submitButtonParams, submitParams, subTitleParams, textCrossContainerParams, titleContainerParams, titleParams, titleRateContainerParams, yearHeaderParams, yearInputContainerParams, yearTitleParams } from "./moviesParams";
 import { Creator } from "../../creator";
 
 
@@ -35,6 +35,7 @@ export class Movies{
 
         const genreHeader = new Creator(genreHeaderParams).getElement();
         const genreText = new Creator(genreTextParams).getElement();
+        const genreList = new Creator(genreListParams).getElement();
         genreHeader.append(genreText);
         for (const genre of genres) {
             const currentRadioParams = {
@@ -55,17 +56,22 @@ export class Movies{
             }
             const radioGenre = new Creator(currentRadioParams).getElement();
             const radioLabel = new Creator(currentGenreLableParams).getElement();
-            genreHeader.append(radioLabel, radioGenre);
+            genreList.append(radioGenre, radioLabel);
         }
+        genreHeader.append(genreList);
 
         const yearHeader = new Creator(yearHeaderParams).getElement();
+        const yearTitle = new Creator(yearTitleParams).getElement();
+        const yearInputContainer = new Creator(yearInputContainerParams).getElement();
         const lowYear = new Creator(lowYearParams).getElement();
         const highYear = new Creator(highYearParams).getElement();
-        yearHeader.append(lowYear, highYear);
+        yearInputContainer.append(lowYear, highYear);
+        yearHeader.append(yearTitle, yearInputContainer);
 
         const rating = new Creator(ratingParams).getElement();
+        const rateTitle = new Creator(ratingTitleParams).getElement();
         const rateRange = new Creator(rateRangeParams).getElement();
-        rating.append(rateRange);
+        rating.append(rateTitle, rateRange);
 
         const langHeader = new Creator(langParams).getElement();
         const langLabel = new Creator(langLabelParams).getElement();
@@ -125,8 +131,9 @@ export class Movies{
             const sortOption = new Creator(currentSortOptionParams).getElement();
             sortSelect.append(sortOption);
         }
+        const openFilter = new Creator(openFilterParams).getElement();
 
-        this.form.append(searchTitle, submitButton, sortSelect);
+        this.form.append(searchTitle, submitButton, sortSelect, openFilter);
         return this.form;
     }
 

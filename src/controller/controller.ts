@@ -1,5 +1,6 @@
 import { Model } from "../model/model";
 import { View } from "../view/view";
+import styles from "../view/main/movies/movies.module.css";
 
 export class Controller {
     model
@@ -38,8 +39,23 @@ export class Controller {
                     this.view.buildMovieCards(await this.model.getByGenreId(isGenreButton), this.model.langCode());
                     console.log(this.view.main.mainElement);
                 }
+
+                const isCloseButton = isElement.getAttribute("data-cross");
+                if (isCloseButton) {
+                    console.log(isElement);
+                    this.view.main.movies.moviesElement.classList.remove(styles.open)
+                }
+
+                const isOpenFilter = isElement.getAttribute("data-filter");
+                if (isOpenFilter) {
+                    this.view.main.movies.moviesElement.classList.add(styles.open)
+                }
             }
         })
+    }
+
+    filterListener() {
+
     }
 
     formListener(form) {

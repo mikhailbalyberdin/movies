@@ -92,7 +92,7 @@ export class Model {
         const isYear = Number(dateYear)<=Number(maxYear)&&Number(dateYear)>=Number(minYear);
         // rate
         const isRate = movie.vote_average>=minRate;
-        return isLang&&isYear&&isGenre&&isRate;
+        return isGenre;
     })
     console.log(filterMovie);
     return filterMovie;

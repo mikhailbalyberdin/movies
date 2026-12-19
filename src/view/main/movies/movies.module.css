@@ -1,4 +1,9 @@
+.movies {
+
+}
 /* Title and search */
+
+
 
 /* Genres */
 .genreContainer {
@@ -111,6 +116,155 @@
     align-items: center;
     gap: 3px;
 }
+
+
+
+/* Filters */
+.filterSection {
+    position: absolute;
+    right: -100%;
+}
+
+.movies.open .filterSection {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    height: 100vh;
+    width: 70vw;
+    background-color: var(--background);
+    padding: 50px 40px;
+    z-index: 3;
+    transition: 300ms;
+}
+
+.filterHeader {
+    border-bottom: var(--secondary-text) 1px solid;
+}
+
+.crossTextContainer {
+    display: flex;
+    justify-content: space-between;
+    
+}
+
+.smallTitle {
+    color: var(--purple-accent);
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.crossButton {
+    width: 20px;
+    height: 20px;
+    background-color: transparent;
+    border: none;
+    background-image: url(/cross.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+}
+
+.bigTitle {
+    padding: 20px 0;
+    color: var(--primary-text);
+    font-weight: 700;
+    font-size: 30px;
+}
+
+/* Genres */
+
+.genreHeader {
+    padding: 20px 0;
+}
+
+.genreTitle {
+    
+}
+
+.genreTitle {
+    padding: 10px;
+    color: var(--primary-text);
+    font-weight: 500;
+}
+
+.radioButton {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+.radioButton:checked + .genreLabel {
+    transform: scale(1.1);
+    background-color: var(--purple-accent);
+    border: 1px, var(--purple-hover) solid;
+    color: var(--primary-text);
+}
+
+.genreList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.genreLabel {
+    padding: 10px;
+    color: var(--secondary-text);
+    background-color: var(--backgroun-input);
+    border: 1px var(--secondary-text), solid;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 300 ms;
+}
+
+/* Year Input */
+
+.yearHeader {
+}
+
+.yearTitle {
+    color: var(--primary-text);
+    font-weight: 500;
+    padding: 10px;
+}
+
+.yearInputContainer {
+    display: flex;
+    gap: 20px;
+}
+
+.yearInput {
+    box-sizing: border-box;
+    padding: 7px;
+    border-radius: 10px;
+    background-color: var(--button-background);
+    box-shadow: none;
+    border: 1px, var(--secondary-text)  solid;
+    outline: none;
+}
+
+/* Rating */
+
+.rateHeader {
+    padding: 30px 0;
+}
+
+.rateTitle {
+    padding: 10px;
+    color: var(--primary-text);
+    font-weight: 500;
+}
+
+.rateRange {
+    width: 100%;
+}
+
+
+
+
+
+
+
     @media(max-width: 1024px) {
         .movieList {
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));

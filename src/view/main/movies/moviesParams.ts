@@ -3,7 +3,7 @@ import styles from "./movies.module.css";
 // Title
 
 export const moviesParams = {
-    class: [],
+    class: [styles.movies],
     tagName: "section",
     attributes: {},
 }
@@ -53,6 +53,13 @@ export const submitButtonParams = {
     class: [],
     tagName: "input",
     attributes: {type: "submit", "data-search-submit": ""},
+}
+
+export const openFilterParams = {
+    class: [],
+    tagName: "button",
+    attributes: {"data-filter": "open"},
+    text: "Filters",
 }
 
 // Genres - array of buttons
@@ -135,73 +142,92 @@ export const starParams = {
 // Filters
 
 export const filterParams = {
-    class: [],
+    class: [styles.filterSection],
     tagName: "section",
 }
 
 export const filterHeaderParams = {
-    class: [],
+    class: [styles.filterHeader],
     tagName: "div",
 }
 
 export const textCrossContainerParams = {
-    class: [],
+    class: [styles.crossTextContainer],
     tagName: "div",
 }
 
 export const smallTitleParams = {
-    class: [],
+    class: [styles.smallTitle],
     tagName: "p",
     text: "REFINE RESULTS"
 }
 
 export const crossParams = {
-    class: [],
+    class: [styles.crossButton],
     tagName: "button",
+    attributes: {"data-cross": "cross"},
 }
 
 export const bigTitleParams = {
-    class: [],
+    class: [styles.bigTitle],
     tagName: "p",
     text: "Filters"
 }
 // genres
 export const genreHeaderParams = {
-    class: [],
+    class: [styles.genreHeader],
     tagName: "div",
 }
 
 export const genreTextParams = {
-    class: [],
+    class: [styles.genreTitle],
     tagName: "p",
     text: "Genre",
 }
 
+export const genreListParams = {
+    class: [styles.genreList],
+    tagName: "div",
+    attributes: {},
+}
+
 export const radioGenreParams = {
-    class: [],
+    class: [styles.radioButton],
     tagName: "input",
     attributes: {type: "radio", id: "", name: "radio-genre", form: "movie-search", },
 }
 
 export const genreLabelParams = {
-    class: [],
+    class: [styles.genreLabel],
     tagName: "label",
     attributes: { for: "" },
 }
 // release year
 export const yearHeaderParams = {
-    class: [],
+    class: [styles.yearHeader],
+    tagName: "div",
+}
+
+export const yearTitleParams = {
+    class: [styles.yearTitle],
+    tagName: "div",
+    attributes: {},
+    text: "Release year"
+}
+
+export const yearInputContainerParams = {
+    class: [styles.yearInputContainer],
     tagName: "div",
 }
 
 export const lowYearParams = {
-    class: [],
+    class: [styles.yearInput],
     tagName: "input",
     attributes: {type: "number", id: "low-year", name: "low-year", form: "movie-search", value: "1990"},
 }
 
 export const highYearParams = {
-    class: [],
+    class: [styles.yearInput],
     tagName: "input",
     attributes: {type: "number", id: "high-year", name: "high-year", form: "movie-search", value: "2026"},
 }
@@ -209,12 +235,19 @@ export const highYearParams = {
 // rating
 
 export const ratingParams = {
-    class: [],
+    class: [styles.rateHeader],
     tagName: "div",
 }
 
+export const ratingTitleParams = {
+    class: [styles.rateTitle],
+    tagName: "div",
+    attributes: {},
+    text: "Minimum rating",
+}
+
 export const rateRangeParams = {
-    class: [],
+    class: [styles.rateRange],
     tagName: "input",
     attributes: {type: "range", id: "min-rate", name: "min-rate", form: "movie-search", value: "7", min: "0", max: "10"},
 }
