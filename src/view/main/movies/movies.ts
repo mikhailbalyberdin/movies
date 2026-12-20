@@ -1,4 +1,4 @@
-import { actionTextParams, bigTitleParams, crossParams, filterHeaderParams, filterParams, formParams, genreButtonParams, genreContainerParams, genreHeaderParams, genreLabelParams, genreListParams, genreTextParams, highYearParams, imageContainerParams, langLabelParams, langOptionParams, langParams, langSelectParams, lowYearParams, movieCardParams, movieListParams, moviesParams, movieTitleParams, openFilterParams, radioGenreParams, rateContainerParams, rateParams, rateRangeParams, ratingParams, ratingTitleParams, realImageContainerParams, realImageParams, resetParams, resetSubmitParams, searchParams, smallTitleParams, sortOptionParams, sortSelectParams, starParams, submitButtonParams, submitParams, subTitleParams, textCrossContainerParams, titleContainerParams, titleParams, titleRateContainerParams, yearHeaderParams, yearInputContainerParams, yearTitleParams } from "./moviesParams";
+import { actionTextParams, bigTitleParams, crossParams, filterHeaderParams, filterParams, formParams, genreButtonParams, genreContainerParams, genreHeaderParams, genreLabelParams, genreListParams, genreTextParams, highYearParams, imageContainerParams, langLabelParams, langOptionParams, langParams, langSelectParams, langSortContainerParams, lowYearParams, movieCardParams, movieListParams, moviesParams, movieTitleParams, openFilterParams, radioGenreParams, rateContainerParams, rateParams, rateRangeParams, ratingParams, ratingTitleParams, realImageContainerParams, realImageParams, resetParams, resetSubmitParams, searchParams, smallTitleParams, sortContainerParams, sortLabelParams, sortOptionParams, sortSelectParams, starParams, submitButtonParams, submitParams, subTitleParams, textCrossContainerParams, titleContainerParams, titleParams, titleRateContainerParams, yearHeaderParams, yearInputContainerParams, yearTitleParams } from "./moviesParams";
 import { Creator } from "../../creator";
 
 
@@ -73,6 +73,8 @@ export class Movies{
         const rateRange = new Creator(rateRangeParams).getElement();
         rating.append(rateTitle, rateRange);
 
+        const langSortContainer = new Creator(langSortContainerParams).getElement();
+
         const langHeader = new Creator(langParams).getElement();
         const langLabel = new Creator(langLabelParams).getElement();
         const langSelect = new Creator(langSelectParams).getElement();
@@ -92,32 +94,9 @@ export class Movies{
         }
         langHeader.append(langLabel, langSelect);
 
-        const resetSubmit = new Creator(resetSubmitParams).getElement();
-        const reset = new Creator(resetParams).getElement();
-        const submit = new Creator(submitParams).getElement();
-        resetSubmit.append(reset, submit);
 
-
-        filters.append(filterHeader, genreHeader, yearHeader, rating, langHeader, resetSubmit);
-        return filters;
-    }
-
-    buildTitle() {    
-        const titleContainer = new Creator(titleContainerParams).getElement();
-        const actionText = new Creator(actionTextParams).getElement();
-        const title = new Creator(titleParams).getElement();
-        const subtitle = new Creator(subTitleParams).getElement();
-        titleContainer.append(actionText, title, subtitle);
-        return titleContainer;
-}
-
-    buildSearch() {
         const sortOptions = {"popularity": "popularity.desc", "release date": "primary_release_date.desc", "title": "title.asc", "rate": "vote_average.desc", "vote": "vout_count.desc", "revenue": "revenue.desc"}
-
-        this.form = new Creator(formParams).getElement();
-        const searchTitle = new Creator(searchParams).getElement();
-        const submitButton = new Creator(submitButtonParams).getElement();
-
+        const sortContainer = new Creator(sortContainerParams).getElement();
         const sortSelect = new Creator(sortSelectParams).getElement();
         for (const option in sortOptions) {
             const currentSortOptionParams = {
@@ -131,9 +110,37 @@ export class Movies{
             const sortOption = new Creator(currentSortOptionParams).getElement();
             sortSelect.append(sortOption);
         }
+        const sortLabel = new Creator(sortLabelParams).getElement();
+        sortContainer.append(sortLabel, sortSelect);
+
+        langSortContainer.append(langHeader, sortContainer);
+
+        const resetSubmit = new Creator(resetSubmitParams).getElement();
+        const reset = new Creator(resetParams).getElement();
+        const submit = new Creator(submitParams).getElement();
+        resetSubmit.append(reset, submit);
+
+
+        filters.append(filterHeader, genreHeader, yearHeader, rating, langSortContainer, resetSubmit);
+        return filters;
+    }
+
+    buildTitle() {    
+        const titleContainer = new Creator(titleContainerParams).getElement();
+        const actionText = new Creator(actionTextParams).getElement();
+        const title = new Creator(titleParams).getElement();
+        const subtitle = new Creator(subTitleParams).getElement();
+        titleContainer.append(actionText, title, subtitle);
+        return titleContainer;
+}
+
+    buildSearch() {
+        this.form = new Creator(formParams).getElement();
+        const searchTitle = new Creator(searchParams).getElement();
+        const submitButton = new Creator(submitButtonParams).getElement();
         const openFilter = new Creator(openFilterParams).getElement();
 
-        this.form.append(searchTitle, submitButton, sortSelect, openFilter);
+        this.form.append(searchTitle, submitButton, openFilter);
         return this.form;
     }
 

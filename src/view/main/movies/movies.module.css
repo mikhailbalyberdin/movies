@@ -260,6 +260,44 @@
     width: 100%;
 }
 
+/* Languages */
+
+.langHeader {
+    display: flex;
+    flex-direction: column;
+}
+
+.langSelect {
+    box-sizing: border-box;
+    padding: 7px;
+    border-radius: 10px;
+    background-color: var(--button-background);
+    box-shadow: none;
+    border: 1px, var(--secondary-text)  solid;
+    outline: none;
+}
+
+.langOption {
+    background-color: var(--button-background);
+    
+}
+
+/* Sort */
+
+.sortSelect {
+    box-sizing: border-box;
+    padding: 7px;
+    border-radius: 10px;
+    background-color: var(--button-background);
+    box-shadow: none;
+    border: 1px, var(--secondary-text)  solid;
+    outline: none;
+}
+
+.langSort {
+    display: flex;
+    gap: 20px;
+}
 
 
 

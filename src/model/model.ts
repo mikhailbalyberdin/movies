@@ -5,7 +5,10 @@ export class Model {
     genreList: genreObj[]|null;
     movieList
     langCode: Object|null;
+    filter: Object|null;
+    
     constructor() {
+        this.filter = null;
         this.langCode=null;
         this.genreList = null;
         this.token = import.meta.env.VITE_TOKEN;
@@ -64,7 +67,15 @@ export class Model {
         const minRate = formData.get("min-rate");
         const lang = formData.get("lang-select");
         const sortOption = formData.get("sort-select");
-        // console.log(sortOption);
+
+        this.filter = {
+            genre: genre,
+            minYear: minYear,
+            maxYear: maxYear,
+            minRate: minRate,
+            lang: lang,
+            sortOption: sortOption,
+        }
 
         const options = {
             method: 'GET',
@@ -75,26 +86,28 @@ export class Model {
         };
 
     const movieData = await (await fetch(`https://api.themoviedb.org/3/search/movie?query=${title}`, options)).json();
-    console.log(movieData);
-    const movieList = movieData.results;
-    console.log(movieList);
+    this.movieList = movieData.results;
+    console.log(this.movieList);
+    }
 
-    // Finish filters
-    const filterMovie = movieList.filter((movie)=>{
-        // language
-        const isAny = lang==="any";
-        const isLang = isAny ? true : movie["with_original_language"]===lang;
-        // genre
-        const isGenre = genre ? movie.genre_ids.includes(Number(genre)) : true;
-        // year
-        const date = new Date(movie.release_date);
-        const dateYear = date.getFullYear();
-        const isYear = Number(dateYear)<=Number(maxYear)&&Number(dateYear)>=Number(minYear);
-        // rate
-        const isRate = movie.vote_average>=minRate;
-        return isGenre;
-    })
-    console.log(filterMovie);
-    return filterMovie;
+    filterMovies() {
+        this.filterMovie = this.movieList.filter((movie)=>{
+            // language
+            const isAny = this.filter.lang==="any";
+            const isLang = isAny ? true : movie["with_original_language"]===this.filter.lang;
+            // genre
+            const isGenre = this.filter.genre ? movie.genre_ids.includes(Number(this.filter.genre)) : true;
+            // year
+            const date = new Date(movie.release_date);
+            const dateYear = date.getFullYear();
+            const isYear = Number(dateYear)<=Number(this.filter.maxYear)&&Number(dateYear)>=Number(this.filter.minYear);
+            // rate
+            const isRate = movie.vote_average>=this.filter.minRate;
+            return isGenre&&isLang&&isYear&&isRate;
+        })
+    }
+
+    sortMovies() {
+        
     }
 }

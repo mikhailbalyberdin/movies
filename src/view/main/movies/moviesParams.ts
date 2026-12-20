@@ -255,32 +255,53 @@ export const rateRangeParams = {
 // original language
 
 export const langParams = {
-    class: [],
+    class: [styles.langHeader],
     tagName: "div",
 }
 
 export const langLabelParams = {
     class: [],
     tagName: "label",
-    attributes: {for: "lang-select"}
+    attributes: {for: "lang-select"},
+    text: "Original language",
 }
 
 export const langSelectParams = {
-    class: [],
+    class: [styles.langSelect],
     tagName: "select",
     attributes: {id: "lang-select", name: "lang-select", form: "movie-search"},
     text: "Original language",
 }
 
 export const langOptionParams = {
-    class: [],
+    class: [styles.langOption],
     tagName: "option",
     attributes: {value: "any"},
     text: "any language",
 }
 
-export const sortSelectParams = {
+// Lang/Sort container
+
+export const langSortContainerParams = {
+    class: [styles.langSort],
+    tagName: "div",
+}
+
+// Sorting
+
+export const sortContainerParams = {
     class: [],
+    tagName: "div",
+}
+
+export const sortLabelParams = {
+    class: [],
+    tagName: "div",
+    text: "Sort By",
+}
+
+export const sortSelectParams = {
+    class: [styles.sortSelect],
     tagName: "select",
     attributes: {id: "sort-select", name: "sort-select", form: "movie-search"},
 }
