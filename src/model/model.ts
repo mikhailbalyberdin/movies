@@ -1,4 +1,4 @@
-import type { genreObj } from "../type/type";
+import type { genreObj, langObj, movieByGenreObj, movieObj } from "../type/type";
 
 export class Model {
     token: string;
@@ -25,8 +25,8 @@ export class Model {
             },
         };
 
-        const languages = await(await fetch("https://api.themoviedb.org/3/configuration/languages", options)).json();
-        this.langCode = Object.fromEntries(languages.map(lang=>([`${lang.name}`.toLowerCase(), lang.iso_639_1])));
+        const languages: langObj[] = await(await fetch("https://api.themoviedb.org/3/configuration/languages", options)).json();
+        this.langCode = Object.fromEntries(languages.map(lang =>([`${lang.name}`.toLowerCase(), lang.iso_639_1])));
         console.log(this.langCode);
     }
 
@@ -44,7 +44,7 @@ export class Model {
     this.genreList = await genreData.genres;
     }
 
-    async getByGenreId(genreId: string) {
+    async getByGenreId(genreId: string): Promise<movieObj[]> {
         const options = {
             method: 'GET',
             headers: {
@@ -53,8 +53,8 @@ export class Model {
         }
     };
 
-    const movieData =  await (await fetch(`https://api.themoviedb.org/3/discover/movie?with_genres=${genreId}`, options)).json();
-    // this.movieList = await movieData.genres;
+    const movieData: movieByGenreObj =  await (await fetch(`https://api.themoviedb.org/3/discover/movie?with_genres=${genreId}`, options)).json();
+    console.log(movieData);
     const movieList = movieData.results;
     return movieList;
     }

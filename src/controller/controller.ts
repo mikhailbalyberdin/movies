@@ -37,7 +37,7 @@ export class Controller {
                 if(isGenreButton) {
                     this.view.clearMovieList();
                     this.model.getByGenreId(isGenreButton);
-                    this.view.buildMovieCards(await this.model.getByGenreId(isGenreButton), this.model.langCode());
+                    this.view.buildMovieCards(await this.model.getByGenreId(isGenreButton));
                     console.log(this.view.main.mainElement);
                 }
 
