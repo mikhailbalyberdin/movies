@@ -131,11 +131,12 @@
 .movies.open .filterSection {
     top: 0px;
     right: 0px;
-    height: 100vh;
+    height: fit-content;
     width: 50vw;
     background-color: var(--background);
     padding: 50px 40px;
-    z-index: 3;
+    z-index: 4;
+    border-radius: 20px;
 }
 
 .filterHeader {
@@ -265,6 +266,7 @@
 .langHeader {
     display: flex;
     flex-direction: column;
+    gap: 15px;
 }
 
 .langSelect {
@@ -275,14 +277,24 @@
     box-shadow: none;
     border: 1px, var(--secondary-text)  solid;
     outline: none;
+    color: var(--primary-text);
+}
+
+.langTitle {
+    color: var(--primary-text);
 }
 
 .langOption {
     background-color: var(--button-background);
-    
 }
 
 /* Sort */
+
+.sortContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;  
+}
 
 .sortSelect {
     box-sizing: border-box;
@@ -292,14 +304,47 @@
     box-shadow: none;
     border: 1px, var(--secondary-text)  solid;
     outline: none;
+    color: var(--primary-text);
+}
+
+.sortTitle {
+    color: var(--primary-text);
 }
 
 .langSort {
+    padding: 20px 0;
     display: flex;
     gap: 20px;
 }
 
+/* Reset/Submit */
 
+.resetSubmit {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.resetSubmitButton {
+    box-sizing: border-box;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: var(--button-background);
+    box-shadow: none;
+    outline: none;
+    border: none;
+    color: var(--primary-text);
+}
+
+.resetButton {
+    width: 40%;
+}
+
+.submitButton {
+    width: 60%;
+    background-color: var(--purple-hover);
+    color: var(--surface);
+}
 
 
 

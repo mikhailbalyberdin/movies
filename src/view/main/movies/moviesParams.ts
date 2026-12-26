@@ -260,7 +260,7 @@ export const langParams = {
 }
 
 export const langLabelParams = {
-    class: [],
+    class: [styles.langTitle],
     tagName: "label",
     attributes: {for: "lang-select"},
     text: "Original language",
@@ -290,12 +290,12 @@ export const langSortContainerParams = {
 // Sorting
 
 export const sortContainerParams = {
-    class: [],
+    class: [styles.sortContainer],
     tagName: "div",
 }
 
 export const sortLabelParams = {
-    class: [],
+    class: [styles.sortTitle],
     tagName: "div",
     text: "Sort By",
 }
@@ -314,19 +314,19 @@ export const sortOptionParams = {
 
 // reset/submit
 export const resetSubmitParams = {
-    class: [],
+    class: [styles.resetSubmit],
     tagName: "div",
 }
 
 export const resetParams = {
-    class: [],
+    class: [styles.resetSubmitButton, styles.resetButton],
     tagName: "input",
     attributes: {type: "reset", form: "movie-search"},
     text: "reset",
 }
 
 export const submitParams = {
-    class: [],
+    class: [styles.resetSubmitButton, styles.submitButton],
     tagName: "input",
     attributes: {type: "submit", form: "movie-search"},
     text: "submit",

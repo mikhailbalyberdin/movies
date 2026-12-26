@@ -39,7 +39,8 @@ export class Model {
         }
     };
 
-    const genreData = await (await fetch('https://api.themoviedb.org/3/genre/movie/list?language=en', options)).json();
+    const  genreData = await (await fetch('https://api.themoviedb.org/3/genre/movie/list?language=en', options)).json();
+    console.log(genreData);
     this.genreList = await genreData.genres;
     }
 
@@ -108,6 +109,36 @@ export class Model {
     }
 
     sortMovies() {
-        
+        console.log(this.filter.sortOption);
+
+        if (this.filter.sortOption==="primary_release_date.desc") {
+            this.movieList.sort((a, b) => {
+                const dateA = new Date(a.release_date);
+                const dateB = new Date(b.release_date);
+                return dateB.getTime()-dateA.getTime();
+            })
+        }
+
+        if (this.filter.sortOption === "vote_average.desc") {
+            this.movieList.sort((a, b) => {
+                return b.vote_average - a.vote_average;
+            })
+        }
+
+        if (this.filter.sortOption === "popularity.desc") {
+            this.movieList.sort((a, b) => {
+                return b.vote_count-a.vote_count;
+            })
+        }
+
+        if (this.filter.sortOption === "title.asc") {
+            this.movieList.sort((a, b) => {
+                if (a.title<b.title) {
+                    return -1;
+                } else { return 1};
+            })
+        }
+
+        return this.movieList;
     }
 }

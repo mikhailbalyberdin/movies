@@ -19,8 +19,8 @@ export class View {
         this.main.buildMovies(genres, languages); 
     }
 
-    buildMovieCards(results:[]) {
-        this.main.showMovies(results);
+    buildMovieCards(results:[], langCode) {
+        this.main.showMovies(results, langCode);
     }
 
     clearMain() {

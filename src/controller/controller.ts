@@ -27,8 +27,9 @@ export class Controller {
                             event.preventDefault();
                             const searchForm = this.view.main.movies.form;
                             this.view.clearMovieList();
-                            this.view.buildMovieCards(await this.model.getByForm(searchForm));
-                            
+                            // this.view.buildMovieCards(await this.model.getByForm(searchForm));
+                            await this.model.getByForm(searchForm);
+                            this.view.buildMovieCards(this.model.sortMovies());
                         })
                     }
                 }
